@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">Jaga Orang Tua</string>
+    <string name="app_tagline">Satu Sentuhan, Sejuta Perhatian.</string>
+    <string name="widget_name">Jaga Orang Tua — Satu Sentuhan</string>
+    <string name="widget_description">Kirim kabar sehat satu sentuhan dan pantau pengingat keluarga langsung dari layar utama.</string>
+    <string name="widget_btn_checkin">♡ SAYA BAIK</string>
+    <string name="widget_btn_sos">Bantuan SOS</string>
+    <string name="widget_status_unauthenticated">Masuk dengan Google di aplikasi untuk menghubungkan keluarga.</string>
+    <string name="channel_reminders_name">Pengingat Kabar &amp; Obat</string>
+    <string name="channel_reminders_desc">Pengingat kabar pagi 07.00, makan 12.00, jadwal obat, dan kabar malam 20.00.</string>
+    <string name="channel_guardian_name">Perhatian Keluarga (Guardian)</string>
+    <string name="channel_guardian_desc">Pemberitahuan eskalasi kabar keluarga 45 menit dan 15 menit.</string>
+    <string name="channel_sos_name">Bantuan Keluarga (SOS)</string>
+    <string name="channel_sos_desc">Notifikasi prioritas tinggi saat orang tua meminta bantuan keluarga.</string>
+</resources>

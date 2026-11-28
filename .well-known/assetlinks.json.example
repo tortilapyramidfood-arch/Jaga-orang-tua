@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.aistudio.jagaorangtua.k7m2px",
+      "sha256_cert_fingerprints": [
+        "GANTI_DENGAN_SHA256_APP_SIGNING_DARI_GOOGLE_PLAY_CONSOLE"
+      ]
+    }
+  }
+]

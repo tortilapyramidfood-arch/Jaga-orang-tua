@@ -1,0 +1,6 @@
+{
+  "name": "Jaga Orang Tua",
+  "description": "Satu Sentuhan, Sejuta Perhatian — Aplikasi pendampingan orang tua berbasis Widget First, Offline First, dan Family First dengan sinkronisasi keluarga, jadwal obat, pemantauan kesehatan, dan keamanan Keystore.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

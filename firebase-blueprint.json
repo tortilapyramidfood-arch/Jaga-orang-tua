@@ -1,0 +1,183 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Owner-private profile for Jaga Orang Tua user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID matching document ID." },
+        "nickname": { "type": "string", "description": "User display nickname (1-80 chars)." },
+        "mode": { "type": "string", "enum": ["parent", "child", "both"], "description": "Active UI mode." },
+        "accountCode": { "type": "string", "description": "Shareable family account code (8-43 chars)." },
+        "emergencyPhone": { "type": "string", "description": "Optional known family phone number (0-21 chars)." },
+        "lastSyncAt": { "type": "string", "format": "date-time", "description": "Server timestamp of last sync." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Update server timestamp." }
+      },
+      "required": ["userId", "nickname", "mode", "accountCode", "createdAt", "updatedAt"]
+    },
+    "AccountCodeLookup": {
+      "title": "AccountCodeLookup",
+      "description": "PII-free mapping from family account code to owner UID and nickname.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "nickname": { "type": "string" },
+        "mode": { "type": "string", "enum": ["parent", "child", "both"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "nickname", "mode", "createdAt", "updatedAt"]
+    },
+    "FamilyInvite": {
+      "title": "FamilyInvite",
+      "description": "Single-use 24-hour family invitation supporting QR and App Links.",
+      "type": "object",
+      "properties": {
+        "inviterUid": { "type": "string" },
+        "inviterName": { "type": "string" },
+        "inviterRole": { "type": "string", "enum": ["parent", "child"] },
+        "recipientUid": { "type": "string" },
+        "recipientCode": { "type": "string" },
+        "recipientName": { "type": "string" },
+        "participantUids": { "type": "array", "description": "Exact 2-element list [inviterUid, recipientUid]." },
+        "status": { "type": "string", "enum": ["pending", "accepted", "declined", "cancelled"] },
+        "expiresAtMillis": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["inviterUid", "inviterName", "inviterRole", "recipientUid", "recipientCode", "participantUids", "status", "expiresAtMillis", "createdAt", "updatedAt"]
+    },
+    "FamilyRelation": {
+      "title": "FamilyRelation",
+      "description": "Confirmed bidirectional parent-child family relation.",
+      "type": "object",
+      "properties": {
+        "parentUid": { "type": "string" },
+        "parentName": { "type": "string" },
+        "childUid": { "type": "string" },
+        "childName": { "type": "string" },
+        "participantUids": { "type": "array", "description": "Exact 2-element list [parentUid, childUid]." },
+        "status": { "type": "string", "enum": ["active", "severed"] },
+        "createdFromInviteId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["parentUid", "parentName", "childUid", "childName", "participantUids", "status", "createdFromInviteId", "createdAt", "updatedAt"]
+    },
+    "FamilyUpdate": {
+      "title": "FamilyUpdate",
+      "description": "Check-in, meal, medication, greeting, or appointment event synced from offline outbox.",
+      "type": "object",
+      "properties": {
+        "relationId": { "type": "string" },
+        "senderUid": { "type": "string" },
+        "senderName": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "kind": { "type": "string", "enum": ["checkin_ok", "meal_done", "med_done", "resting", "call_request", "greeting", "appointment", "ack"] },
+        "message": { "type": "string" },
+        "dueAtMillis": { "type": "integer" },
+        "clientEventId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["relationId", "senderUid", "senderName", "participantUids", "kind", "message", "dueAtMillis", "clientEventId", "createdAt", "updatedAt"]
+    },
+    "GuardianConfig": {
+      "title": "GuardianConfig",
+      "description": "Parent-consented morning/evening Guardian escalation settings without location tracking.",
+      "type": "object",
+      "properties": {
+        "parentUid": { "type": "string" },
+        "parentName": { "type": "string" },
+        "primaryChildUid": { "type": "string" },
+        "primaryChildName": { "type": "string" },
+        "backupChildUid": { "type": "string" },
+        "backupChildName": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "timezoneId": { "type": "string", "enum": ["Asia/Jakarta", "Asia/Makassar", "Asia/Jayapura"] },
+        "enabled": { "type": "boolean" },
+        "primaryEscalationMinutes": { "type": "integer" },
+        "backupEscalationMinutes": { "type": "integer" },
+        "escalationState": { "type": "string", "enum": ["normal", "awaiting_primary", "escalated_backup", "acknowledged"] },
+        "lastCheckInMillis": { "type": "integer" },
+        "lastSyncMillis": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["parentUid", "parentName", "primaryChildUid", "primaryChildName", "backupChildUid", "backupChildName", "participantUids", "timezoneId", "enabled", "primaryEscalationMinutes", "backupEscalationMinutes", "escalationState", "lastCheckInMillis", "lastSyncMillis", "createdAt", "updatedAt"]
+    },
+    "SosEvent": {
+      "title": "SosEvent",
+      "description": "Two-step confirmed family help (SOS) request.",
+      "type": "object",
+      "properties": {
+        "parentUid": { "type": "string" },
+        "parentName": { "type": "string" },
+        "primaryChildUid": { "type": "string" },
+        "backupChildUid": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "status": { "type": "string", "enum": ["active", "acknowledged", "resolved"] },
+        "note": { "type": "string" },
+        "handledByUid": { "type": "string" },
+        "handledByName": { "type": "string" },
+        "clientEventId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["parentUid", "parentName", "primaryChildUid", "backupChildUid", "participantUids", "status", "note", "handledByUid", "handledByName", "clientEventId", "createdAt", "updatedAt"]
+    },
+    "ReminderConfig": {
+      "title": "ReminderConfig",
+      "description": "Owner-scoped daily check-in, meal, and medication reminder preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "morningEveningEnabled": { "type": "boolean" },
+        "mealReminderEnabled": { "type": "boolean" },
+        "medicationTime": { "type": "string" },
+        "lastMorningConfirmDate": { "type": "string" },
+        "lastMealConfirmDate": { "type": "string" },
+        "lastMedConfirmDate": { "type": "string" },
+        "lastEveningConfirmDate": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "morningEveningEnabled", "mealReminderEnabled", "medicationTime", "lastMorningConfirmDate", "lastMealConfirmDate", "lastMedConfirmDate", "lastEveningConfirmDate", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile isolated to owner UID."
+    },
+    "/users/{userId}/reminders/{reminderId}": {
+      "schema": { "$ref": "#/entities/ReminderConfig" },
+      "description": "Personal daily reminder configuration and confirmation dates."
+    },
+    "/account_codes/{code}": {
+      "schema": { "$ref": "#/entities/AccountCodeLookup" },
+      "description": "PII-free lookup directory by family account code (single-doc get only)."
+    },
+    "/invites/{inviteId}": {
+      "schema": { "$ref": "#/entities/FamilyInvite" },
+      "description": "Single-use 24-hour family invitation records."
+    },
+    "/relations/{relationId}": {
+      "schema": { "$ref": "#/entities/FamilyRelation" },
+      "description": "Confirmed parent-child relationships."
+    },
+    "/family_updates/{updateId}": {
+      "schema": { "$ref": "#/entities/FamilyUpdate" },
+      "description": "Family check-in, meal, medicine, greeting, and appointment feed."
+    },
+    "/guardian_configs/{parentUid}": {
+      "schema": { "$ref": "#/entities/GuardianConfig" },
+      "description": "Guardian check-in monitoring config and escalation state."
+    },
+    "/sos_events/{eventId}": {
+      "schema": { "$ref": "#/entities/SosEvent" },
+      "description": "Two-step confirmed family help (SOS) alerts."
+    }
+  }
+}

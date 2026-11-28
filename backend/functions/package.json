@@ -1,0 +1,12 @@
+{
+  "name": "jaga-orang-tua-functions",
+  "description": "Cloud Functions v2 for Jaga Orang Tua real-time FCM push notifications (SOS, Family Updates, Guardian 45m/60m escalation scheduler)",
+  "engines": {
+    "node": "20"
+  },
+  "main": "index.js",
+  "dependencies": {
+    "firebase-admin": "^12.7.0",
+    "firebase-functions": "^6.1.0"
+  }
+}
